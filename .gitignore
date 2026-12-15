@@ -1,0 +1,4 @@
+*.exe
+x64/
+.vs
+k_v_Store.vcxproj.user
