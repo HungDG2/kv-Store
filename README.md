@@ -5,19 +5,23 @@ Write this file yourself, in your own words.
 ## The problem
 
 (What does the program do? What goes in? What comes out?)
-This is a hash map class that store data using hash function. Input is key and value that user want to store. Later user can use the key that had been set to get the value of that key. The reason we store data like this because it fast to pull out data with key. For example if user know what their key are or they have their key the time complexity only O(1). 
+
+This program store the data using hash map data structure. Split the data to pair key and value and use hash function to decide where should data be store in the list.
+Input is key and value that program will hash the key and decide the slot(bucket). Later user can use the key that had been set to get the value of that key through some method below. The reason we store data like this because it fast to pull out data with key. For example if user know what their key are or they have their key the time complexity only O(1). 
+
 
 This hash map class have 4 main methods:
-add:
-User input the key and value for that key. Then program store it into the hash map.
-get:
-User input the key and hash class return the value of it. But only return the value and user can use to print or as value for other function.
-modify/ change: 
-User input key and modify the value of that key.
-delete: 
-User input the key and program delete that key and value.
+
+add: User input the key and value for that key. Then program store it into the hash map.
+
+get: User input the key and hash class return the value of it. But only return the value and user can use to print or as value for other function.
+
+modify/ change: User input key and modify the value of that key.
+
+delete: User input the key and program delete that key and value.
 
 When missing a key the program only check the bucket in the slot that hash function return and return nothing if the name is not correct.
+
 ## Examples
 
 (Two or three examples worked by hand, with one edge case.)
@@ -101,4 +105,14 @@ remove (not delete, which is a C++ keyword): if -1, return false; else swap with
 
 ## What I learned
 
-(Fill in at the end.)
++ Hash map is an array of buckets, each bucket is a list of pair (key-value) entries, and hash function pick the bucket.
++ For every methods (add, get, change, delete) the first step is the same:
++  **Hash function:** A function that read the key, follow an algorithm process the key and decides the bucket.
+		+ Hash function only turns the key into a number. 
+		+ Then modulo turns that number into a slot.
+		+ It run inside each method. This is the first step of each method.
++ **Collision ** is when 2 or more keys landing in the same spot.
++ **Separate Chaining: **  Each slot of hash map keeps its own list of entries, so that collisions can share a slot.
++ The same key must always give the same number, or `get` look in the wrong slot. The rule(algorithm) that you set in the hash function must be the same.
++ **Time**: Usually O(1) b/c buckets stay small. Worst case O(n), when many collide into one bucket. Adding more buckets (resizing) keeps buckets small.
++ **Space**: O(n) for the entries (opposite with time), plus some empty buckets. Using extra memory to get speed is the **time-space trade-off**.
